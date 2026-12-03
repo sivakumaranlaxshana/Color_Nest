@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Generate five-color palettes, copy HEX codes, and keep your favorites with ColorNest.">
+  <title>ColorNest · Color Palette Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#studio">Skip to palette studio</a>
+
+  <header class="site-header">
+    <div class="shell header-content">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>ColorNest</span>
+      </div>
+      <nav aria-label="Studio">
+        <a class="favorites-link" id="favorites-link" href="#favorites">
+          <span class="heart" aria-hidden="true">♡</span>
+          Favorites
+          <span class="favorites-count" id="favorites-count" aria-hidden="true">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell workspace" id="studio" tabindex="-1">
+    <section aria-labelledby="studio-title">
+      <div class="studio-header">
+        <div>
+          <h1 id="studio-title">Color Palette Studio</h1>
+          <p>Select a swatch to copy its HEX code. Lock colors to keep them.</p>
+        </div>
+        <div class="palette-actions" id="palette-actions" hidden>
+          <button class="button button-secondary" id="save-palette" type="button">
+            <span class="heart" aria-hidden="true">♡</span>
+            Save palette
+          </button>
+          <button class="button button-primary" id="generate-palette" type="button">
+            <span class="sparkle" aria-hidden="true">✦</span>
+            Generate palette
+          </button>
+        </div>
+      </div>
+
+      <noscript><p class="notice">Enable JavaScript to generate, copy, and save palettes.</p></noscript>
+      <ul class="palette-grid" id="palette" role="list" aria-label="Current palette"></ul>
+      <p class="palette-status" id="palette-status" hidden>
+        <span class="icon lock-icon" aria-hidden="true"></span>
+        <span id="locked-count"></span>
+      </p>
+    </section>
+
+    <section class="favorites" id="favorites" aria-labelledby="favorites-title" tabindex="-1" hidden>
+      <h2 id="favorites-title">Favorite palettes</h2>
+      <p class="notice" id="storage-notice" role="status" hidden></p>
+
+      <div class="empty-state" id="empty-favorites">
+        <span class="empty-icon heart" aria-hidden="true">♡</span>
+        <p class="empty-title">No saved palettes yet</p>
+        <p>Use Save palette to keep a palette here.</p>
+      </div>
+
+      <ul class="favorites-grid" id="favorite-list" role="list" aria-label="Saved palettes" hidden></ul>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-atomic="true">
+    <span class="toast-icon" aria-hidden="true"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <dialog class="copy-dialog" id="copy-dialog" aria-labelledby="copy-title" aria-describedby="copy-description">
+    <form method="dialog">
+      <h2 id="copy-title">Copy HEX code</h2>
+      <p id="copy-description">Clipboard access is unavailable. Copy the selected code using your keyboard or device menu.</p>
+      <label for="manual-hex">HEX code</label>
+      <input id="manual-hex" type="text" spellcheck="false" readonly autofocus>
+      <button class="button button-primary" type="submit">Done</button>
+    </form>
+  </dialog>
+
+  <template id="swatch-template">
+    <li class="swatch-card">
+      <button class="swatch-copy" type="button">
+        <span class="swatch-face" aria-hidden="true"></span>
+        <span class="swatch-meta">
+          <span class="hex-code"></span>
+          <span class="icon copy-icon" aria-hidden="true"></span>
+        </span>
+      </button>
+      <button class="swatch-lock" type="button" aria-pressed="false">
+        <span class="icon lock-icon" aria-hidden="true"></span>
+      </button>
+    </li>
+  </template>
+
+  <template id="favorite-template">
+    <li class="favorite-card">
+      <ul class="favorite-colors" role="list" aria-label="Palette colors"></ul>
+      <button class="remove-button" type="button">Remove</button>
+    </li>
+  </template>
+
+  <template id="favorite-color-template">
+    <li>
+      <button class="favorite-copy" type="button">
+        <span class="favorite-color" aria-hidden="true"></span>
+        <span class="hex-code"></span>
+      </button>
+    </li>
+  </template>
+</body>
+</html>
